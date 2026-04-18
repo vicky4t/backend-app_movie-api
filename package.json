@@ -1,0 +1,17 @@
+{
+  "name": "first-backend-app",
+  "version": "1.0.0",
+  "description": "ye mera pahilla backend app hai ",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node app.js"
+  },
+  "author": "prashant girge",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
