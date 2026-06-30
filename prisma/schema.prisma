@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String          @id @default(uuid())
+  name          String
+  email         String          @unique
+  password      String
+  createdAt     DateTime        @default(now())
+  movies        Movie[]         @relation("movieCreator")
+  watchListItem WatchListItem[]
+}
+
+model Movie {
+  id            String          @id @default(cuid())
+  title         String
+  overview      String?
+  releaseYear   Int
+  genres        String[]        @default([])
+  runtime       Int?
+  posterUrl     String?
+  createdBy     String
+  createdAt     DateTime        @default(now())
+  creator       User            @relation("movieCreator", fields: [createdBy], references: [id])
+  watchListItem WatchListItem[]
+}
+
+model WatchListItem {
+  id        String          @id @default(uuid())
+  userId    String
+  movieId   String
+  status    WatchListStatus @default(planned)
+  rating    Int?
+  notes     String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  movie     Movie           @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum WatchListStatus {
+  planned
+  watching
+  completed
+  dropped
+}

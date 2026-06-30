@@ -1,17 +1,27 @@
 {
   "name": "first-backend-app",
   "version": "1.0.0",
-  "description": "ye mera pahilla backend app hai ",
+  "description": "",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "node app.js"
+    "dev": "nodemon src/server.js",
+    "movie:script": "nodemon prisma/seed.js"
   },
-  "author": "prashant girge",
+  "keywords": [],
+  "author": "",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^17.4.2",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "bcryptjs": "^3.0.3",
     "express": "^5.2.1",
-    "nodemon": "^3.1.14"
+    "jsonwebtoken": "^9.0.3",
+    "nodemon": "^3.1.14",
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "dotenv": "^17.4.2",
+    "prisma": "^7.8.0"
   }
 }
