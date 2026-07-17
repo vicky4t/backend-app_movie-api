@@ -2,6 +2,8 @@ import { prisma } from "../config/db.js";
 import bcrypt from "bcryptjs";
 import { genearateToken } from "../utils/generatetoken.js";
 
+
+// user register controller fun 
 const register = async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -47,6 +49,8 @@ const register = async (req, res) => {
   });
 };
 
+
+// user login controller fun
 const login = async (req , res) =>{
     const { email, password } = req.body;
 
@@ -86,6 +90,7 @@ const login = async (req , res) =>{
 };
 
 
+// logout controller fun 
 const logout = async (req , res) => {
     res.cookie("jwt","", {
         httpOnly: true,

@@ -2,7 +2,7 @@ import { json } from "express";
 import { prisma } from "../config/db.js";
 
 const addToWatchList = async (req, res) => {
-  const { movieId, status, rating, notes , userId } = req.body;
+  const { movieId, status, rating, notes, userId } = req.body;
 
   // verify movie exist
 
@@ -34,9 +34,9 @@ const addToWatchList = async (req, res) => {
 
   const watchlistItem = await prisma.watchListItem.create({
     data: {
-        userId: userId, 
+        userId,
         movieId,
-        status: status || "planned",
+        status: status ? status.toLowerCase() : "planned",
         rating,
         notes,
     },
@@ -71,7 +71,7 @@ const updateWatchListItem = async (req, res, next) => {
   }
 
   const updateData = {};
-  if (status !== undefined) updateData.status = status.toUpperCase();
+  if (status !== undefined) updateData.status = status.toLowerCase();
   if (rating !== undefined) updateData.rating = rating;
   if (notes !== undefined) updateData.notes = notes;
 
